@@ -1601,3 +1601,29 @@ button:active:not(:disabled) {
         animation-duration: 14s;
     }
 }
+
+
+/* Android y pantallas táctiles: reducir trabajo de pintura y desplazamiento. */
+@media (max-width: 650px) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .topbar {
+        -webkit-backdrop-filter: none !important;
+        backdrop-filter: none !important;
+    }
+
+    #surprise-modal .modal-backdrop,
+    .pet-room-overlay {
+        -webkit-backdrop-filter: none !important;
+        backdrop-filter: none !important;
+    }
+}
+
+@media (max-width: 650px) and (prefers-reduced-motion: no-preference) {
+    .hero-sticker,
+    .note-illustration {
+        animation-duration: 6s;
+    }
+}
