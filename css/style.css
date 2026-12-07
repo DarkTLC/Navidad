@@ -1576,3 +1576,28 @@ button:active:not(:disabled) {
     .memory-entry { gap: 9px; padding: 11px; }
     .memory-entry-icon { flex-basis: 40px; width: 40px; height: 40px; }
 }
+
+
+/* Rendimiento móvil: conservar la decoración sin animaciones que repintan
+   toda la pantalla continuamente. Los elementos siguen visibles. */
+@media (max-width: 650px) {
+    .snow-layer {
+        animation-duration: 48s;
+    }
+
+    .snow-layer-back {
+        animation: none;
+        filter: none;
+        opacity: .12;
+    }
+
+    .ambient-lights span {
+        animation: none;
+        box-shadow: 0 0 5px rgba(244, 197, 214, .45);
+    }
+
+    .floating-heart,
+    .floating-sparkle {
+        animation-duration: 14s;
+    }
+}
