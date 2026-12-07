@@ -7,6 +7,14 @@
   const modal = document.getElementById("surprise-modal");
   const musicButton = document.getElementById("music-toggle");
 
+  // Referencias reutilizables: evita búsquedas repetidas al abrir cada sobre.
+  const letterDecoration = document.getElementById("letter-decoration");
+  const letterDate = document.getElementById("letter-date");
+  const letterTitle = document.getElementById("letter-title");
+  const letterContent = document.getElementById("letter-content");
+  const gameArea = document.getElementById("game-area");
+  const modalCloseButton = document.getElementById("modal-close");
+
   let audioContext = null;
   let masterGain = null;
   let oscillators = [];
@@ -158,23 +166,14 @@
       return;
     }
 
-    document.getElementById("letter-decoration").textContent =
-      item.icon;
-
-    document.getElementById("letter-date").textContent =
+    letterDecoration.textContent = item.icon;
+    letterDate.textContent =
       `DÍA ${String(number).padStart(2, "0")} · ${number + 6} DE DICIEMBRE`;
-
-    document.getElementById("letter-title").textContent =
-      item.title;
-
-    document.getElementById("letter-content").textContent =
-      item.text;
-
-    const gameArea = document.getElementById("game-area");
-
-    gameArea.innerHTML = "";
+    letterTitle.textContent = item.title;
+    letterContent.textContent = item.text;
 
     if (item.game && item.game !== "none") {
+      // renderMiniGame ya prepara/limpia el contenedor internamente.
       renderMiniGame(item.game, gameArea, {
         day: number,
         onComplete: result => {
@@ -188,6 +187,9 @@
           }
         }
       });
+    } else {
+      // Evita mostrar el juego del sobre anterior cuando este no tiene minijuego.
+      gameArea.replaceChildren();
     }
 
     // Las vistas previas del editor no alteran los logros ni el álbum.
@@ -200,7 +202,7 @@
 
     document.body.style.overflow = "hidden";
 
-    document.getElementById("modal-close").focus();
+    modalCloseButton.focus();
   }
 
   // ======================================
