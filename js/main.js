@@ -177,12 +177,18 @@
     const renderToken = ++gameRenderToken;
     gameArea.replaceChildren();
 
-    // Primero permite que el navegador pinte la carta; después prepara el minijuego.
-    // El token evita montar un juego antiguo si se abre otro sobre rápidamente.
+    // Mostrar primero el modal para que el navegador pueda pintar la carta.
+    modal.classList.add("is-visible");
+    modal.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+    modalCloseButton.focus();
+
+    // Preparar el minijuego después del primer pintado de la carta.
+    // El token invalida el trabajo pendiente si se abre otro sobre o se cierra el modal.
     if (item.game && item.game !== "none") {
       window.requestAnimationFrame(() => {
         window.requestAnimationFrame(() => {
-          if (renderToken !== gameRenderToken || !modal.classList.contains("is-visible")) return;
+          if (renderToken !== gameRenderToken) return;
 
           renderMiniGame(item.game, gameArea, {
             day: number,
@@ -205,13 +211,6 @@
     if (!isPreview && window.AdventProgress) {
       window.AdventProgress.markOpened(number);
     }
-
-    modal.classList.add("is-visible");
-    modal.setAttribute("aria-hidden", "false");
-
-    document.body.style.overflow = "hidden";
-
-    modalCloseButton.focus();
   }
 
   // ======================================
