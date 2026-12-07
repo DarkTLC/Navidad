@@ -361,22 +361,44 @@ function renderMiniGame(type, container, options = {}) {
              <p class="puzzle-help">Orden correcto: 1 · 2 · 3 · 4 · 5</p>`
         );
         const boardEl = container.querySelector(".puzzle-board");
+        const pieceLabels = ["", "1🌸", "2💗", "3⭐", "4🎀", "5🧸"];
+        const pieceButtons = board.map((_, index) => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "puzzle-piece";
+            btn.addEventListener("click", () => {
+                if (completed) return;
+                const empty = board.indexOf(0);
+                const adjacent =
+                    Math.abs(Math.floor(index / 3) - Math.floor(empty / 3)) +
+                    Math.abs(index % 3 - empty % 3) === 1;
+                if (!adjacent) return;
+
+                [board[index], board[empty]] = [board[empty], board[index]];
+                draw();
+                if (board.every((value, i) => value === solved[i])) {
+                    finish("¡Rompecabezas completado! ¡Qué bien preciosa! 🎉", 3, 75);
+                }
+            });
+            boardEl.appendChild(btn);
+            return btn;
+        });
+
         function draw() {
-            boardEl.innerHTML = "";
-            board.forEach((value, index) => {
-                const btn = document.createElement("button");
-                btn.type = "button";
-                btn.className = value === 0 ? "puzzle-piece empty" : "puzzle-piece";
-                btn.textContent = value === 0 ? "♡" : ["", "1🌸", "2💗", "3⭐", "4🎀", "5🧸"][value];
-                btn.setAttribute("aria-label", value === 0 ? "Espacio vacío" : `Pieza ${value}`);
-                btn.disabled = value === 0 || ![index - 1, index + 1, index - 3, index + 3].some(n =>
-                    n >= 0 && n < 6 && Math.abs(Math.floor(n / 3) - Math.floor(index / 3)) + Math.abs(n % 3 - index % 3) === 1 && board[n] === 0
+            const empty = board.indexOf(0);
+            pieceButtons.forEach((btn, index) => {
+                const value = board[index];
+                const isEmpty = value === 0;
+                btn.className = isEmpty ? "puzzle-piece empty" : "puzzle-piece";
+                btn.textContent = isEmpty ? "♡" : pieceLabels[value];
+                btn.setAttribute("aria-label", isEmpty ? "Espacio vacío" : `Pieza ${value}`);
+                btn.disabled = isEmpty || (
+                    Math.abs(Math.floor(index / 3) - Math.floor(empty / 3)) +
+                    Math.abs(index % 3 - empty % 3) !== 1
                 );
-                btn.addEventListener("click", () => {
-                    const empty = board.indexOf(0);
-                    if (Math.abs(Math.floor(index / 3) - Math.floor(empty / 3)) + Math.abs(index % 3 - empty % 3) !== 1) return;
-                    [board[index], board[empty]] = [board[empty], board[index]];
-                    draw();
+            });
+        }
+        draw();
                     if (board.every((v, i) => v === solved[i])) finish("¡Rompecabezas completado! ¡Qué bien preciosa! 🎉", 3, 75);
                 });
                 boardEl.appendChild(btn);
