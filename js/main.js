@@ -156,8 +156,6 @@
   // ABRIR SORPRESAS
   // ======================================
 
-  let gameRenderToken = 0;
-
   function openSurprise(number, isPreview = false) {
     const content = getCalendarContent();
     const item = content[number - 1];
@@ -174,43 +172,37 @@
     letterTitle.textContent = item.title;
     letterContent.textContent = item.text;
 
-    const renderToken = ++gameRenderToken;
-    gameArea.replaceChildren();
-
-    // Mostrar primero el modal para que el navegador pueda pintar la carta.
-    modal.classList.add("is-visible");
-    modal.setAttribute("aria-hidden", "false");
-    document.body.style.overflow = "hidden";
-    modalCloseButton.focus();
-
-    // Preparar el minijuego después del primer pintado de la carta.
-    // El token invalida el trabajo pendiente si se abre otro sobre o se cierra el modal.
     if (item.game && item.game !== "none") {
-      window.requestAnimationFrame(() => {
-        window.requestAnimationFrame(() => {
-          if (renderToken !== gameRenderToken) return;
-
-          renderMiniGame(item.game, gameArea, {
-            day: number,
-            onComplete: result => {
-              if (!isPreview && window.AdventProgress) {
-                window.AdventProgress.markGameCompleted(
-                  number,
-                  result.type,
-                  result.stars,
-                  result.score
-                );
-              }
-            }
-          });
-        });
+      // renderMiniGame ya prepara/limpia el contenedor internamente.
+      renderMiniGame(item.game, gameArea, {
+        day: number,
+        onComplete: result => {
+          if (!isPreview && window.AdventProgress) {
+            window.AdventProgress.markGameCompleted(
+              number,
+              result.type,
+              result.stars,
+              result.score
+            );
+          }
+        }
       });
+    } else {
+      // Evita mostrar el juego del sobre anterior cuando este no tiene minijuego.
+      gameArea.replaceChildren();
     }
 
     // Las vistas previas del editor no alteran los logros ni el álbum.
     if (!isPreview && window.AdventProgress) {
       window.AdventProgress.markOpened(number);
     }
+
+    modal.classList.add("is-visible");
+    modal.setAttribute("aria-hidden", "false");
+
+    document.body.style.overflow = "hidden";
+
+    modalCloseButton.focus();
   }
 
   // ======================================
@@ -232,7 +224,6 @@
   // ======================================
 
   function closeModal() {
-    gameRenderToken++;
     modal.classList.remove("is-visible");
     modal.setAttribute("aria-hidden", "true");
 
