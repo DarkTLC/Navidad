@@ -76,3 +76,37 @@
         opacity: .22;
     }
 }
+
+
+/* En pantallas táctiles se conserva la escena, pero se evitan animaciones
+   decorativas permanentes y filtros SVG durante el desplazamiento. */
+@media (max-width: 650px) {
+    .art-sticker svg,
+    .heading-art svg,
+    .collectible-card.is-unlocked .collectible-art svg,
+    .event-card.is-discovered .event-art svg,
+    .badge-card.is-earned .badge-icon svg,
+    .gift-icon svg,
+    .aurora,
+    .shooting-star,
+    .village-snowman,
+    .village-gift,
+    .smoke-puffs i,
+    .ambient-lights span,
+    .deluxe-flurry i {
+        animation: none !important;
+    }
+    .aurora {
+        filter: none !important;
+        opacity: .16;
+    }
+    .smoke-puffs i,
+    .deluxe-flurry i {
+        filter: none;
+        box-shadow: none;
+    }
+    .deluxe-particle,
+    .deluxe-confetti {
+        display: none !important;
+    }
+}
