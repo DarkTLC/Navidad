@@ -7,13 +7,11 @@
   const scene = document.querySelector('.wonderland');
   if (!scene || reduced) return;
 
-  // En móviles las partículas se ocultan por CSS; no crearlas evita trabajo
-  // innecesario cada vez que se abre un sobre o se pulsa un control.
-  if (isMobile) return;
-
+  // En móviles no generamos partículas decorativas al pulsar controles.
   // Un pequeño estallido de brillo en la zona pulsada, sin bloquear el control.
   const symbols = ['✦', '✧', '❀', '♡', '✧', '·'];
   document.addEventListener('click', event => {
+    if (isMobile) return;
     const target = event.target.closest('.envelope, .primary-button, .reward-claim, .theme-option');
     if (!target) return;
     const rect = target.getBoundingClientRect();
