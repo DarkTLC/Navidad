@@ -1,0 +1,69 @@
+/* Christmas Wonderland · renovación visual 6.5 */
+:root{--wonder-pink:#f5b9d0;--wonder-rose:#d987aa;--wonder-lilac:#c9b9e9;--wonder-mint:#b8dfd1;--wonder-cream:#fffaf0;--wonder-ink:#765d78}
+body{background:linear-gradient(180deg,#fff7fb 0%,#f8f1ff 48%,#fff8f1 100%)}
+.topbar{backdrop-filter:blur(16px);background:rgba(255,250,253,.78);border-bottom:1px solid rgba(220,180,207,.3)}
+.hero{position:relative;isolation:isolate;padding-bottom:4.2rem}
+.hero:before{content:"";position:absolute;z-index:-1;width:min(76vw,620px);height:min(76vw,620px);border-radius:50%;background:radial-gradient(circle,rgba(255,218,235,.6),rgba(255,238,247,0) 68%);top:4%;left:50%;transform:translateX(-50%);pointer-events:none}
+.hero-sticker{filter:drop-shadow(0 8px 10px #e9b7ce66);animation:wonder-bob 3.6s ease-in-out infinite}
+.hero h1 span,
+.section-heading h2 span {
+    background: none;
+    color: #d987aa;
+    -webkit-text-fill-color: #d987aa;
+}
+.wonderland{position:relative;isolation:isolate;overflow:hidden;width:min(1120px,calc(100% - 32px));margin:0 auto 5.5rem;min-height:440px;border:1px solid rgba(222,190,221,.6);border-radius:34px;background:linear-gradient(180deg,#c9c2e8 0%,#e9cce1 46%,#f9dce6 100%);box-shadow:0 24px 70px rgba(157,117,166,.18)}
+.wonderland:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at 16% 22%,#fff8 0 2px,transparent 3px),radial-gradient(circle at 83% 18%,#fff9 0 2px,transparent 3px),linear-gradient(180deg,transparent 58%,#fff6 100%);background-size:120px 110px,170px 130px,auto}
+.wonderland-title{position:relative;z-index:5;text-align:center;padding:36px 18px 0;color:#fff}
+.wonderland-kicker{font-size:.68rem;letter-spacing:.24em;font-weight:900;color:#fff1f8}
+.wonderland-title h2{font-family:Georgia,serif;font-size:clamp(2rem,5vw,3.5rem);font-weight:500;letter-spacing:-.04em;margin:8px 0;color:#fff;text-shadow:0 3px 18px #9878a866}
+.wonderland-title h2 em{font-weight:500;color:#fff0c9}
+.wonderland-title p{margin:0;color:#fff;font-size:.92rem;text-shadow:0 1px 8px #9878a855}
+.wonderland-sky{position:absolute;inset:0 0 35%;pointer-events:none}
+.wonder-moon{position:absolute;right:15%;top:17%;width:54px;height:54px;border-radius:50%;background:#fff5d9;box-shadow:0 0 0 12px #fff2,0 0 38px #fff9}
+.wonder-star{position:absolute;color:#fff9d9;animation:wonder-twinkle 2.4s ease-in-out infinite}
+.star-one{top:20%;left:16%;font-size:25px}.star-two{top:42%;left:29%;font-size:18px;animation-delay:.7s}.star-three{top:17%;right:31%;font-size:22px;animation-delay:1.2s}
+.wonder-cloud{position:absolute;width:120px;height:34px;border-radius:40px;background:#fff8;filter:blur(.2px)}.wonder-cloud:before,.wonder-cloud:after{content:"";position:absolute;bottom:8px;border-radius:50%;background:inherit}.wonder-cloud:before{width:48px;height:48px;left:20px}.wonder-cloud:after{width:38px;height:38px;left:55px}.cloud-one{left:-25px;top:36%}.cloud-two{right:-40px;top:49%;transform:scale(.8)}
+.village-scene{position:absolute;inset:155px 0 0;overflow:hidden}
+.village-hill{position:absolute;bottom:-100px;border-radius:50% 50% 0 0;background:#fff9}.hill-back{height:205px;width:130%;left:-15%;bottom:-92px;background:#fff9}.hill-front{height:150px;width:120%;left:-10%;bottom:-112px;background:#fff}
+.village-house{position:absolute;bottom:82px;width:145px;height:120px;border-radius:13px 13px 7px 7px;background:linear-gradient(90deg,#f9d4d7,#fff0df);border:3px solid #fff;box-shadow:0 9px 0 #d9a9c4,0 16px 25px #99749a33;z-index:3;animation:wonder-house 5s ease-in-out infinite}
+.village-house .roof{position:absolute;left:-13px;top:-46px;width:160px;height:78px;background:#d98eae;clip-path:polygon(50% 0,100% 100%,0 100%);filter:drop-shadow(0 4px 0 #fff)}
+.village-house .chimney{position:absolute;right:22px;top:-49px;width:17px;height:38px;background:#f8e4d8;border:3px solid white;border-bottom:0}
+.village-house .window{position:absolute;top:31px;width:29px;height:34px;border:4px solid white;border-radius:8px;background:#ffe7a5;box-shadow:0 0 18px #ffeaa8}.village-house .w1{left:17px}.village-house .w2{right:17px}
+.village-house .door{position:absolute;bottom:0;left:calc(50% - 17px);width:34px;height:52px;border:4px solid white;border-bottom:0;border-radius:17px 17px 0 0;background:#b88bb7}
+.village-house .garland{position:absolute;z-index:4;left:10px;right:10px;top:13px;height:13px;border-top:4px dotted #fff;border-radius:50%}
+.house-left{left:15%;transform:scale(.72);transform-origin:bottom;bottom:60px;background:#e7d9f5;animation-delay:.4s}.house-center{left:calc(50% - 72px);bottom:87px;z-index:4;transform:scale(1.03);background:#f6d0df}.house-right{right:14%;transform:scale(.78);transform-origin:bottom;bottom:65px;background:#d7eee3;animation-delay:.9s}
+.house-left .roof{background:#a995d1}.house-right .roof{background:#88bfae}
+.village-tree{position:absolute;bottom:78px;width:78px;height:140px;z-index:5}.village-tree i,.village-tree b{position:absolute;left:50%;transform:translateX(-50%);width:0;height:0;border-left:42px solid transparent;border-right:42px solid transparent;border-bottom:72px solid #79b7a4;filter:drop-shadow(0 4px 0 #fff)}.village-tree i{top:0}.village-tree b{top:34px;border-left-width:50px;border-right-width:50px;border-bottom-width:78px;border-bottom-color:#69a994}.village-tree span{position:absolute;top:98px;left:32px;width:16px;height:36px;background:#b88e9c;border-radius:4px}.tree-left{left:5%;transform:scale(.82)}.tree-right{right:5%;transform:scale(1.05)}
+.village-lamp{position:absolute;z-index:6;bottom:78px;left:8%;width:8px;height:91px;background:#9e829e;border-radius:8px}.village-lamp:before{content:"";position:absolute;top:-12px;left:-8px;width:24px;height:24px;border:5px solid #fff;background:#ffe7a0;border-radius:8px;box-shadow:0 0 22px #ffe7a0}.village-lamp i{position:absolute;top:-21px;left:-12px;width:32px;height:9px;border-radius:50%;background:#9e829e}
+.village-bear{position:absolute;z-index:8;bottom:62px;left:calc(50% + 112px);width:76px;height:76px;border-radius:48% 48% 44% 44%;background:#fff8ec;border:4px solid #fff;box-shadow:0 8px 18px #99749a33;animation:wonder-bob 2.8s ease-in-out infinite}.bear-ear{position:absolute;top:-13px;width:25px;height:25px;border-radius:50%;background:#fff8ec;border:4px solid white}.bear-ear.left{left:2px}.bear-ear.right{right:2px}.bear-face{position:absolute;top:25px;left:0;width:100%;text-align:center;color:#997b87;font-size:19px;font-weight:900}.bear-scarf{position:absolute;left:9px;right:9px;top:51px;height:10px;border-radius:8px;background:#e99ab9;transform:rotate(-8deg)}
+.village-snow{position:absolute;z-index:9;top:-15px;width:7px;height:7px;border-radius:50%;background:#fff;box-shadow:0 0 8px #fff;animation:wonder-fall 7s linear infinite}.snow-a{left:25%}.snow-b{left:58%;animation-delay:-3s;animation-duration:9s}.snow-c{left:82%;animation-delay:-5s;animation-duration:8s}
+.wonderland-caption{position:absolute;bottom:17px;left:0;right:0;text-align:center;color:#a88ca7;font-size:.75rem;letter-spacing:.08em;font-weight:800;z-index:10}.wonderland-caption span{color:#d7a1be;margin:0 8px}
+.calendar-section,.adventure-dashboard,.collection-section,.little-note{position:relative}
+.calendar-section{padding-top:3.5rem}.calendar-grid{gap:18px!important}.envelope{border-radius:24px!important;box-shadow:0 10px 24px rgba(165,119,157,.12)!important;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s!important}.envelope:not(:disabled):hover{transform:translateY(-9px) rotate(-2deg) scale(1.035)!important;box-shadow:0 18px 34px rgba(185,126,167,.24)!important}
+.section-heading{margin-bottom:2rem}.section-heading h2{letter-spacing:-.035em}.progress-card,.mission-group,.theme-panel,.little-note,.collectible-card,.event-card,.badge-card,.reward-card,.memory-entry{border-radius:24px!important;box-shadow:0 12px 32px rgba(161,123,169,.09)}
+.mission-group,.collectible-card,.event-card,.badge-card,.reward-card,.memory-entry{transition:transform .3s ease,box-shadow .3s ease}.mission-group:hover,.collectible-card:hover,.event-card:hover,.badge-card:hover,.reward-card:hover,.memory-entry:hover{transform:translateY(-5px)}
+.little-note{overflow:hidden;background:linear-gradient(130deg,#fff0f6,#f1ebff 55%,#e8f7f0)!important}.note-illustration{animation:wonder-bob 3.2s ease-in-out infinite}
+@keyframes wonder-bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-9px) rotate(2deg)}}
+@keyframes wonder-twinkle{0%,100%{opacity:.45;transform:scale(.8) rotate(0)}50%{opacity:1;transform:scale(1.3) rotate(18deg)}}
+@keyframes wonder-fall{0%{transform:translateY(-20px) translateX(0);opacity:0}12%{opacity:1}100%{transform:translateY(300px) translateX(35px);opacity:.2}}
+@keyframes wonder-house{0%,100%{translate:0 0}50%{translate:0 -4px}}
+@media(max-width:650px){.wonderland{min-height:360px;border-radius:24px;margin-bottom:3.8rem}.wonderland-title{padding-top:27px}.wonderland-title p{max-width:260px;margin:auto;font-size:.8rem}.village-scene{inset:145px 0 0}.village-house{width:112px;height:94px;bottom:65px}.village-house .roof{width:126px;height:62px;left:-10px;top:-37px}.village-house .window{top:23px;width:23px;height:28px}.village-house .door{width:28px;height:42px;left:calc(50% - 14px)}.house-left{left:5%;transform:scale(.65);transform-origin:bottom}.house-center{left:calc(50% - 56px);bottom:72px;transform:scale(1)}.house-right{right:4%;transform:scale(.68);transform-origin:bottom}.village-tree{transform:scale(.65);transform-origin:bottom}.tree-left{left:-3%}.tree-right{right:-3%;transform:scale(.72)}.village-bear{left:auto;right:20%;bottom:48px;transform:scale(.75)}.village-lamp{left:7%;transform:scale(.75);transform-origin:bottom}.village-caption{font-size:.65rem}.calendar-grid{gap:10px!important}}
+@media(prefers-reduced-motion:reduce){.wonder-star,.village-bear,.hero-sticker,.note-illustration,.village-house,.village-snow{animation:none!important}.envelope,.mission-group,.collectible-card,.event-card,.badge-card,.reward-card,.memory-entry{transition:none!important}}
+.wonder-click-spark{position:fixed;z-index:3000;pointer-events:none;color:#fff8cf;font-size:18px;text-shadow:0 1px 8px #d69dbb;animation:wonder-click-pop .72s ease-out forwards}
+@keyframes wonder-click-pop{0%{opacity:0;transform:translate(-50%,-50%) scale(.3)}25%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--spark-x)),calc(-50% + var(--spark-y))) scale(1.35) rotate(45deg)}}
+.village-bear.bear-happy{animation:wonder-bear-cheer .85s ease!important}
+@keyframes wonder-bear-cheer{0%,100%{translate:0 0;rotate:0}25%{translate:0 -15px;rotate:-12deg}55%{translate:0 -4px;rotate:12deg}80%{translate:0 -9px;rotate:-5deg}}
+@media(prefers-reduced-motion:reduce){.wonder-click-spark{display:none!important}.village-bear.bear-happy{animation:none!important}}
+/* Reducir únicamente el corazón de la cabecera */
+.topbar .brand-mark {
+    width: 30px !important;
+    height: 30px !important;
+    min-width: 30px !important;
+    min-height: 30px !important;
+    flex: 0 0 30px !important;
+}
+
+.topbar .brand-mark svg {
+    width: 100% !important;
+    height: 100% !important;
+}

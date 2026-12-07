@@ -1,0 +1,11 @@
+{
+  "calendarYear": 2026,
+  "startDate": "2026-12-07",
+  "endDate": "2026-12-31",
+  "timezone": "America/Lima",
+  "notes": "Contenido de ejemplo editable. Sustituye los textos por mensajes, recuerdos y sorpresas personales.",
+  "specialDays": {
+    "24": "Navidad",
+    "31": "Gran final de Año Nuevo"
+  }
+}

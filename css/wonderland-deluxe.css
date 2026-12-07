@@ -1,0 +1,67 @@
+
+/* CHRISTMAS WONDERLAND DELUXE · ilustración vectorial + movimiento */
+:root{--deluxe-pink:#f3a9c7;--deluxe-lilac:#b7a3dc;--deluxe-mint:#8fc8b2;--deluxe-gold:#f4d68d}
+/* Sustituye pictogramas emoji por pequeños objetos vectoriales dibujados en SVG */
+.art-sticker,.heading-art,.symbol,.mission-icon,.collectible-art,.event-art,.badge-icon,.reward-icon,.memory-entry-icon,.gift-icon,.letter-decoration{display:inline-grid;place-items:center;vertical-align:middle}
+.art-sticker svg,.heading-art svg,.symbol svg,.mission-icon svg,.collectible-art svg,.event-art svg,.badge-icon svg,.reward-icon svg,.memory-entry-icon svg,.gift-icon svg,.letter-decoration svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 5px 5px rgba(154,112,154,.16))}
+.hero-sticker{width:76px;height:76px;margin-inline:auto}
+.countdown-icon{width:52px;height:52px;flex:0 0 52px}
+.mission-summary-icon{width:48px;height:48px;flex:0 0 48px}
+.heading-art{width:25px;height:25px;margin-right:8px}
+.symbol{width:42px;height:42px}
+.mission-icon,.collectible-art,.event-art,.badge-icon,.reward-icon{width:58px;height:58px}
+.memory-entry-icon{width:46px;height:46px}
+.letter-decoration,.gift-icon{width:84px;height:84px;margin:10px auto 16px}
+.art-sticker svg{animation:deluxe-float 4s ease-in-out infinite}
+.heading-art svg{animation:deluxe-glint 3.5s ease-in-out infinite}
+.envelope:not(:disabled):hover .symbol svg{animation:deluxe-pop .55s ease both}
+.collectible-card.is-unlocked .collectible-art svg,.event-card.is-discovered .event-art svg,.badge-card.is-earned .badge-icon svg{animation:deluxe-float 3s ease-in-out infinite}
+.gift-icon svg{animation:deluxe-gift-bounce 1.15s ease-in-out infinite}
+/* cielo vivo */
+.aurora{position:absolute;z-index:0;top:8%;width:58%;height:115px;border-radius:50%;filter:blur(28px);opacity:.34;mix-blend-mode:screen;pointer-events:none}
+.aurora-one{left:-8%;background:linear-gradient(90deg,#a8e4d4,#d8c2f4,#f8c4d8);transform:rotate(-12deg);animation:deluxe-aurora 13s ease-in-out infinite alternate}
+.aurora-two{right:-8%;top:20%;background:linear-gradient(90deg,#f7d6a5,#c6c3ef,#a9e6d7);transform:rotate(13deg);animation:deluxe-aurora 17s ease-in-out infinite alternate-reverse}
+.shooting-star{position:absolute;z-index:2;width:4px;height:4px;border-radius:50%;background:#fff;box-shadow:0 0 9px 3px #fff8;opacity:0;pointer-events:none}
+.shooting-star:after{content:"";position:absolute;right:2px;top:1px;width:90px;height:2px;transform:rotate(-28deg);transform-origin:right;background:linear-gradient(90deg,transparent,#fff,transparent)}
+.shooting-one{top:24%;left:18%;animation:deluxe-shoot 8s 2s infinite}.shooting-two{top:37%;right:23%;animation:deluxe-shoot 11s 6s infinite}
+/* objetos con movimiento */
+.village-snowman{position:absolute;z-index:7;right:10%;bottom:63px;width:42px;height:57px;animation:deluxe-snowman 4s ease-in-out infinite}
+.village-snowman:before,.village-snowman:after{content:"";position:absolute;left:50%;transform:translateX(-50%);border-radius:50%;background:#fff;border:2px solid #f1e8f3;box-shadow:0 3px 7px #9279a533}
+.village-snowman:before{width:35px;height:35px;bottom:0}.village-snowman:after{width:25px;height:25px;top:0}
+.village-snowman i{position:absolute;z-index:2;top:8px;left:12px;width:3px;height:3px;border-radius:50%;background:#80677b;box-shadow:9px 0 #80677b}
+.village-snowman b{position:absolute;z-index:2;top:14px;left:19px;width:9px;height:4px;background:#e8a36e;clip-path:polygon(0 0,100% 50%,0 100%)}
+.village-snowman span{position:absolute;z-index:3;top:22px;left:5px;width:31px;height:6px;border-radius:8px;background:#e99dbb;transform:rotate(-8deg)}
+.village-gift{position:absolute;z-index:8;bottom:47px;width:34px;height:28px;border:3px solid #fff;border-radius:5px;background:#e9a6c3;box-shadow:0 5px 10px #9279a533;animation:deluxe-gift-sway 3.5s ease-in-out infinite}
+.village-gift:before{content:"";position:absolute;left:12px;top:-3px;width:5px;height:26px;background:#fff0c4}.village-gift:after{content:"";position:absolute;left:8px;top:-12px;width:15px;height:10px;border:3px solid #fff0c4;border-radius:100% 100% 0 100%;transform:rotate(-18deg)}
+.gift-left{left:27%;background:#b9a9df}.gift-right{right:27%;background:#a5d5c4;animation-delay:-1.6s}
+.smoke-puffs{position:absolute;z-index:2;left:calc(50% - 42px);bottom:235px;width:40px;height:60px;pointer-events:none}
+.smoke-puffs i{position:absolute;bottom:0;left:50%;width:13px;height:13px;border-radius:50%;background:#fff9;filter:blur(2px);animation:deluxe-smoke 4s ease-out infinite}.smoke-puffs i:nth-child(2){animation-delay:1.3s}.smoke-puffs i:nth-child(3){animation-delay:2.6s}
+/* luces que respiran */
+.ambient-lights span{animation:deluxe-bulb 2.8s ease-in-out infinite}.ambient-lights span:nth-child(3n){animation-delay:.6s}.ambient-lights span:nth-child(3n + 1){animation-delay:1.3s}
+/* calendario más ilustrado */
+.envelope{position:relative;isolation:isolate;overflow:visible!important}
+.envelope:after{content:"";position:absolute;inset:-5px;border:1px solid #fff9;border-radius:inherit;opacity:0;transform:scale(.92);pointer-events:none}
+.envelope:not(:disabled):hover:after{animation:deluxe-ring .7s ease-out}
+.envelope.is-special:before{content:"";position:absolute;inset:-4px;border-radius:inherit;background:conic-gradient(from 0deg,#f6c8db,#f8e7b0,#c5e8da,#d9c9f4,#f6c8db);z-index:-1;animation:deluxe-rotate 7s linear infinite;opacity:.65}
+/* celebraciones por interacción */
+.deluxe-particle{position:fixed;z-index:5000;left:var(--x);top:var(--y);width:var(--size);height:var(--size);pointer-events:none;background:var(--tone);border-radius:var(--shape,50%);box-shadow:0 0 9px color-mix(in srgb,var(--tone),transparent 40%);animation:deluxe-particle 1.5s cubic-bezier(.12,.65,.25,1) forwards}
+.deluxe-confetti{position:fixed;z-index:5001;left:var(--x);top:var(--y);width:7px;height:12px;background:var(--tone);border-radius:2px;pointer-events:none;animation:deluxe-confetti 1.8s ease-out forwards}
+@keyframes deluxe-float{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-7px) rotate(3deg)}}
+@keyframes deluxe-glint{0%,100%{transform:rotate(-8deg) scale(.94)}50%{transform:rotate(9deg) scale(1.12)}}
+@keyframes deluxe-pop{0%{transform:scale(1)}45%{transform:scale(1.22) rotate(-8deg)}100%{transform:scale(1)}}
+@keyframes deluxe-gift-bounce{0%,100%{transform:translateY(0) rotate(-3deg)}35%{transform:translateY(-12px) rotate(4deg)}65%{transform:translateY(-4px) rotate(-2deg)}}
+@keyframes deluxe-aurora{0%{translate:-5% 0;scale:.9 1;opacity:.18}100%{translate:12% 8px;scale:1.12 1.15;opacity:.42}}
+@keyframes deluxe-shoot{0%,76%,100%{opacity:0;transform:translate(0,0)}79%{opacity:1}88%{opacity:0;transform:translate(145px,65px)}}
+@keyframes deluxe-snowman{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(4deg) translateY(-3px)}}
+@keyframes deluxe-gift-sway{0%,100%{transform:rotate(-4deg) translateY(0)}50%{transform:rotate(4deg) translateY(-4px)}}
+@keyframes deluxe-smoke{0%{opacity:0;transform:translate(0,0) scale(.5)}20%{opacity:.6}100%{opacity:0;transform:translate(12px,-55px) scale(1.8)}}
+@keyframes deluxe-bulb{0%,100%{filter:brightness(.85);opacity:.8}50%{filter:brightness(1.7);opacity:1}}
+@keyframes deluxe-ring{0%{opacity:.8;transform:scale(.92)}100%{opacity:0;transform:scale(1.18)}}
+@keyframes deluxe-rotate{to{transform:rotate(360deg)}}
+@keyframes deluxe-particle{0%{opacity:0;transform:translate(0,0) scale(.3)}15%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.1)}}
+@keyframes deluxe-confetti{0%{opacity:0;transform:translate(0,0) rotate(0)}10%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(var(--rot))}}
+@media(max-width:650px){.village-snowman{right:5%;transform:scale(.78);transform-origin:bottom}.village-gift{transform:scale(.75);bottom:42px}.gift-left{left:24%}.gift-right{right:23%}.smoke-puffs{left:calc(50% - 34px);bottom:207px}.aurora{height:75px;filter:blur(20px)}}
+@media(prefers-reduced-motion:reduce){.art-sticker svg,.heading-art svg,.collectible-card.is-unlocked .collectible-art svg,.event-card.is-discovered .event-art svg,.badge-card.is-earned .badge-icon svg,.gift-icon svg,.aurora,.shooting-star,.village-snowman,.village-gift,.smoke-puffs i,.ambient-lights span{animation:none!important}.deluxe-particle,.deluxe-confetti{display:none!important}}
+
+.deluxe-flurry{position:absolute;inset:0;z-index:6;overflow:hidden;pointer-events:none}.deluxe-flurry i{position:absolute;top:-12px;border-radius:50%;background:#fff;box-shadow:0 0 6px #fff;animation:deluxe-flake linear infinite}@keyframes deluxe-flake{0%{transform:translate3d(0,-12px,0);opacity:0}10%{opacity:.9}100%{transform:translate3d(var(--drift),480px,0);opacity:.08}}
+@media(prefers-reduced-motion:reduce){.deluxe-flurry{display:none!important}}

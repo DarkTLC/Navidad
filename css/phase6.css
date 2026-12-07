@@ -1,0 +1,132 @@
+/* =========================================
+   FASE 6 · PULIDO VISUAL Y MICROINTERACCIONES
+   Capa adicional: no reemplaza estilos anteriores.
+========================================= */
+
+:root {
+    --phase6-ease: cubic-bezier(.2,.75,.25,1);
+    --phase6-glow: 0 12px 32px rgba(201, 132, 164, .16);
+}
+
+html { scroll-behavior: smooth; }
+
+/* Entrada delicada de las secciones al desplazarse */
+.phase6-reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity .65s var(--phase6-ease), transform .65s var(--phase6-ease);
+}
+.phase6-reveal.is-in-view { opacity: 1; transform: translateY(0); }
+
+/* Sobres con respuesta táctil más clara */
+.envelope {
+    transform: translateZ(0);
+    transition: transform .24s var(--phase6-ease), box-shadow .24s var(--phase6-ease), filter .24s ease;
+}
+.envelope:not(:disabled):active { transform: translateY(2px) scale(.975); }
+.envelope:not(:disabled):focus-visible {
+    outline: 3px solid rgba(198,117,150,.55);
+    outline-offset: 4px;
+}
+.envelope.is-opened .flap { transition: transform .45s var(--phase6-ease); transform-origin: top center; }
+.envelope.is-opened:hover .flap { transform: rotateX(24deg); }
+
+/* Tarjetas: profundidad y elevación sutil */
+.progress-card,
+.mission-group,
+.mission-card,
+.theme-panel,
+.little-note,
+.collectible-card,
+.event-card,
+.badge-card,
+.reward-card,
+.memory-entry {
+    transition: transform .25s var(--phase6-ease), box-shadow .25s ease, border-color .25s ease;
+}
+@media (hover: hover) and (pointer: fine) {
+    .progress-card:hover,
+    .mission-group:hover,
+    .mission-card:hover,
+    .theme-panel:hover,
+    .collectible-card:hover,
+    .event-card:hover,
+    .badge-card:hover,
+    .reward-card:hover,
+    .memory-entry:hover {
+        transform: translateY(-3px);
+        box-shadow: var(--phase6-glow);
+    }
+}
+
+/* Botones: movimiento corto, sin exagerar */
+button, .primary-button, .scroll-cue {
+    transition: transform .18s var(--phase6-ease), filter .18s ease, box-shadow .18s ease;
+}
+button:active:not(:disabled), .primary-button:active { transform: scale(.98); }
+button:disabled { cursor: not-allowed; }
+
+/* Modal con entrada de carta más orgánica */
+#surprise-modal .letter-card {
+    transform: translateY(22px) scale(.965) rotateX(2deg);
+    transform-origin: center bottom;
+    transition: transform .38s var(--phase6-ease), opacity .3s ease;
+}
+#surprise-modal.is-visible .letter-card {
+    transform: translateY(0) scale(1) rotateX(0);
+    animation: phase6-letter-arrive .48s var(--phase6-ease) both;
+}
+.gift-card { animation: phase6-gift-arrive .45s var(--phase6-ease) both; }
+
+@keyframes phase6-letter-arrive {
+    0% { opacity: .65; transform: translateY(24px) scale(.96) rotateX(3deg); }
+    70% { opacity: 1; transform: translateY(-3px) scale(1.008); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes phase6-gift-arrive {
+    0% { opacity: 0; transform: translateY(14px) scale(.94); }
+    75% { opacity: 1; transform: translateY(-2px) scale(1.015); }
+    100% { transform: translateY(0) scale(1); }
+}
+
+/* Destellos breves al abrir una carta. Son decorativos y no bloquean controles. */
+.phase6-sparkle-burst {
+    position: fixed;
+    z-index: 2200;
+    left: var(--sparkle-x);
+    top: var(--sparkle-y);
+    pointer-events: none;
+    color: #d7ad5d;
+    font-size: var(--sparkle-size, 16px);
+    line-height: 1;
+    animation: phase6-sparkle 850ms ease-out forwards;
+}
+@keyframes phase6-sparkle {
+    0% { opacity: 0; transform: translate(-50%,-50%) scale(.3) rotate(0); }
+    20% { opacity: 1; }
+    100% { opacity: 0; transform: translate(calc(-50% + var(--sparkle-dx)),calc(-50% + var(--sparkle-dy))) scale(1.25) rotate(95deg); }
+}
+
+/* Barras de progreso más suaves */
+.progress-track > span,
+#adventure-progress-bar { transition: width .7s var(--phase6-ease); }
+
+/* Legibilidad y áreas táctiles */
+#music-toggle, .modal-close, .gift-close, .primary-button,
+.reward-claim, .theme-option, .editor-access {
+    min-height: 42px;
+}
+.modal-close, .gift-close { min-width: 42px; }
+
+/* No forzar animación a quien la desactive */
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .phase6-reveal { opacity: 1; transform: none; transition: none; }
+    .phase6-sparkle-burst { display: none !important; }
+    #surprise-modal .letter-card, .gift-card { animation: none !important; }
+    .envelope, button, .primary-button, .scroll-cue,
+    .progress-card, .mission-group, .mission-card, .theme-panel, .little-note,
+    .collectible-card, .event-card, .badge-card, .reward-card, .memory-entry {
+        transition: none !important;
+    }
+}

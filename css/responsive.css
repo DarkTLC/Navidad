@@ -1,0 +1,259 @@
+
+/* =========================================
+   ADVENT LOVE 2026
+   RESPONSIVE DESIGN
+   MOBILE FIRST
+========================================= */
+
+/* ---------- TABLETS ---------- */
+
+@media (min-width: 600px) {
+
+    .topbar,
+    main,
+    footer {
+        width: calc(100% - 48px);
+    }
+
+    .topbar {
+        min-height: 82px;
+    }
+
+    .brand {
+        font-size: 1.1rem;
+    }
+
+    #music-toggle {
+        min-height: 45px;
+        padding: 10px 17px;
+        font-size: 0.9rem;
+    }
+
+    .hero {
+        padding-top: 50px;
+    }
+
+    .hero-copy {
+        font-size: 1.02rem;
+    }
+
+    .countdown-card {
+        padding: 15px 22px;
+    }
+
+    .countdown-card strong {
+        font-size: 1rem;
+    }
+
+    .countdown-card small {
+        font-size: 0.85rem;
+    }
+
+    #calendar-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 16px;
+        margin-top: 32px;
+    }
+
+    .envelope {
+        min-height: 110px;
+        border-radius: 18px;
+    }
+
+    .envelope .symbol {
+        font-size: 2rem;
+    }
+
+    .envelope .number {
+        font-size: 1rem;
+    }
+
+    .little-note {
+        flex-direction: row;
+        justify-content: center;
+        text-align: left;
+        padding: 28px;
+    }
+
+    .note-illustration {
+        font-size: 3.5rem;
+    }
+
+    #surprise-modal {
+        padding: 22px;
+    }
+
+    #surprise-modal .letter-card {
+        max-height: calc(100vh - 44px);
+        max-height: calc(100dvh - 44px);
+        padding: 35px;
+        border-radius: 29px;
+    }
+
+    #letter-content {
+        padding: 22px;
+        font-size: 1rem;
+    }
+
+    #game-area {
+        padding: 20px;
+    }
+}
+
+/* ---------- PC ---------- */
+
+@media (min-width: 900px) {
+
+    .topbar,
+    main,
+    footer {
+        width: min(calc(100% - 64px), 1100px);
+    }
+
+    .topbar {
+        min-height: 90px;
+    }
+
+    .brand {
+        font-size: 1.2rem;
+    }
+
+    .hero {
+        padding: 65px 20px 45px;
+    }
+
+    .hero-sticker {
+        font-size: 3rem;
+    }
+
+    .hero h1 {
+        font-size: 3.7rem;
+    }
+
+    .hero-copy {
+        font-size: 1.05rem;
+    }
+
+    .calendar-section {
+        padding-top: 35px;
+    }
+
+    .section-heading {
+        margin-bottom: 30px;
+    }
+
+    #calendar-grid {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 21px;
+        margin-top: 38px;
+    }
+
+    .envelope {
+        min-height: 135px;
+        border-radius: 20px;
+    }
+
+    .envelope .symbol {
+        font-size: 2.4rem;
+    }
+
+    .envelope .number {
+        font-size: 1.1rem;
+    }
+
+    .little-note {
+        margin-top: 45px;
+        margin-bottom: 45px;
+        padding: 30px;
+    }
+
+    .little-note h2 {
+        font-size: 1.8rem;
+    }
+
+    footer {
+        padding-bottom: 40px;
+    }
+}
+
+/* ---------- PANTALLAS GRANDES ---------- */
+
+@media (min-width: 1200px) {
+
+    #calendar-grid {
+        gap: 24px;
+    }
+
+    .envelope {
+        min-height: 145px;
+    }
+}
+
+/* ---------- PANTALLAS MUY PEQUEÑAS ---------- */
+
+@media (max-width: 340px) {
+
+    .topbar,
+    main,
+    footer {
+        width: calc(100% - 20px);
+    }
+
+    .brand {
+        font-size: 0.82rem;
+    }
+
+    #music-toggle {
+        gap: 4px;
+        padding: 7px 9px;
+        font-size: 0.72rem;
+    }
+
+    #calendar-grid {
+        gap: 7px;
+    }
+
+    .envelope {
+        min-height: 82px;
+        padding: 5px;
+        border-radius: 12px;
+    }
+
+    .envelope .symbol {
+        font-size: 1.35rem;
+    }
+
+    .envelope .number {
+        font-size: 0.78rem;
+    }
+
+    .hero h1 {
+        font-size: 2.05rem;
+    }
+
+    .countdown-card {
+        padding: 11px;
+    }
+
+    .countdown-card strong {
+        font-size: 0.8rem;
+    }
+
+    .countdown-card small {
+        font-size: 0.68rem;
+    }
+}
+
+/* ---------- ACCESIBILIDAD ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}

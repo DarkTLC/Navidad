@@ -1,0 +1,332 @@
+/* =========================================
+   MISIONES Y DESAFIOS - KAWAII PASTEL
+   MOBILE FIRST
+========================================= */
+
+.missions-section {
+    width: min(calc(100% - 32px), 900px);
+    margin: 42px auto;
+}
+
+.mission-summary {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+    margin-bottom: 20px;
+    background: linear-gradient(135deg, #fff7fb, #fffaf2);
+    border: 1px solid #f1d9e4;
+    border-radius: 20px;
+    box-shadow: 0 7px 20px rgba(174, 112, 143, .08);
+}
+
+.mission-summary-icon {
+    display: grid;
+    flex: 0 0 44px;
+    width: 44px;
+    height: 44px;
+    place-items: center;
+    background: #fce7f0;
+    border-radius: 15px;
+    font-size: 1.45rem;
+}
+
+.mission-summary-copy {
+    display: grid;
+    flex: 1;
+    min-width: 0;
+    gap: 2px;
+}
+
+.mission-summary-copy strong {
+    color: #85566d;
+    font-size: .94rem;
+}
+
+.mission-summary-copy span {
+    color: #a58a99;
+    font-size: .76rem;
+    line-height: 1.4;
+}
+
+.mission-summary-count {
+    flex: 0 0 auto;
+    padding: 6px 10px;
+    color: #a45f7d;
+    background: #fce8f0;
+    border-radius: 999px;
+    font-size: .78rem;
+    font-weight: 900;
+    font-variant-numeric: tabular-nums;
+}
+
+.mission-groups {
+    display: grid;
+    gap: 18px;
+}
+
+.mission-group {
+    min-width: 0;
+    padding: 15px;
+    background: rgba(255, 255, 255, .72);
+    border: 1px solid rgba(237, 207, 221, .9);
+    border-radius: 21px;
+    box-shadow: 0 8px 22px rgba(174, 112, 143, .07);
+}
+
+.mission-group-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 5px 12px;
+    margin-bottom: 12px;
+}
+
+.mission-group-heading h3 {
+    margin: 0;
+    color: #80556b;
+    font-family: var(--font-title);
+    font-size: 1rem;
+    font-weight: 800;
+}
+
+.mission-group-heading > span {
+    color: #b18fa0;
+    font-size: .72rem;
+}
+
+.mission-list {
+    display: grid;
+    gap: 10px;
+}
+
+.mission-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    min-width: 0;
+    padding: 13px;
+    background: #fffafd;
+    border: 1px solid #f0dce5;
+    border-radius: 16px;
+    transition: background .2s ease, border-color .2s ease, transform .2s ease;
+}
+
+.mission-card.is-complete {
+    background: linear-gradient(135deg, #f2fbf4, #fffafd);
+    border-color: #d6eadb;
+}
+
+.mission-card.is-secret:not(.is-complete) {
+    background: linear-gradient(135deg, #faf7ff, #fffafd);
+    border-color: #e5dcf4;
+}
+
+.mission-icon {
+    display: grid;
+    flex: 0 0 40px;
+    width: 40px;
+    height: 40px;
+    place-items: center;
+    background: #fceaf1;
+    border-radius: 13px;
+    font-size: 1.25rem;
+}
+
+.mission-card.is-complete .mission-icon { background: #e4f3e7; }
+.mission-card.is-secret:not(.is-complete) .mission-icon { background: #eee8fa; }
+
+.mission-copy {
+    flex: 1;
+    min-width: 0;
+}
+
+.mission-title-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.mission-title-row strong {
+    color: #80566c;
+    font-size: .86rem;
+    line-height: 1.35;
+}
+
+.mission-copy p {
+    margin: 4px 0 5px;
+    color: #947b8b;
+    font-size: .76rem;
+    line-height: 1.45;
+}
+
+.mission-copy small {
+    display: block;
+    color: #b08fa0;
+    font-size: .69rem;
+    line-height: 1.4;
+}
+
+.mission-check {
+    display: grid;
+    flex: 0 0 21px;
+    width: 21px;
+    height: 21px;
+    place-items: center;
+    color: #548a65;
+    background: #e0f0e4;
+    border-radius: 50%;
+    font-size: .75rem;
+    font-weight: 900;
+}
+
+.mission-action {
+    display: flex;
+    align-items: center;
+    margin-top: 9px;
+}
+
+.mission-claim {
+    width: 100%;
+    min-height: 38px;
+    padding: 8px 12px;
+    color: #fff;
+    background: linear-gradient(135deg, #d88eac, #c7799a);
+    border: 0;
+    border-radius: 12px;
+    box-shadow: 0 3px 0 #b86d8c;
+    font-size: .76rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: transform .15s ease, filter .15s ease;
+}
+
+.mission-claim:hover { filter: brightness(1.04); }
+.mission-claim:active { transform: translateY(2px); box-shadow: 0 1px 0 #b86d8c; }
+
+.mission-status,
+.mission-claimed {
+    color: #ae91a0;
+    font-size: .72rem;
+    font-weight: 800;
+}
+
+.mission-claimed { color: #648b6d; }
+
+@media (min-width: 600px) {
+    .missions-section { width: min(calc(100% - 48px), 900px); }
+    .mission-summary { padding: 18px 21px; }
+    .mission-groups { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .mission-group:first-child { grid-column: 1 / -1; }
+    .mission-claim { width: auto; }
+}
+
+@media (min-width: 900px) {
+    .mission-groups { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .mission-group:first-child { grid-column: auto; }
+    .mission-group { padding: 17px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .mission-card, .mission-claim { transition: none; }
+}
+
+/* ======================================
+   FASE 3 · PROGRESIÓN DE MINIJUEGOS
+====================================== */
+.game-meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin: 10px auto 16px;
+}
+.game-meta span,
+.game-result-score {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 7px 12px;
+    border: 1px solid rgba(225, 174, 204, .55);
+    border-radius: 999px;
+    background: rgba(255, 239, 248, .82);
+    color: #87516f;
+    font-size: .82rem;
+    font-weight: 700;
+}
+.game-feedback.is-victory {
+    display: grid;
+    gap: 10px;
+    justify-items: center;
+    padding: 14px;
+    border: 1px solid rgba(235, 190, 217, .7);
+    border-radius: 18px;
+    background: linear-gradient(135deg, #fff0f7, #fff9e9);
+    color: #75415f;
+    animation: gameVictoryPop .35s ease-out;
+}
+.game-result-score { background: #fff; }
+@keyframes gameVictoryPop {
+    from { opacity: 0; transform: translateY(7px) scale(.98); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .game-feedback.is-victory { animation: none; }
+}
+
+/* ======================================
+   FASE 4 · COLECCIONABLES Y TEMAS
+====================================== */
+.collectibles-section { width: min(calc(100% - 32px), 1000px); margin: 42px auto; }
+.collectible-count { color: #b16d8b !important; font-weight: 900; }
+.collectible-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; }
+.collectible-card {
+    display: grid; justify-items: center; align-content: start; gap: 5px; min-width: 0;
+    padding: 15px 10px; text-align: center; background: rgba(255,255,255,.82);
+    border: 1px solid #efdce6; border-radius: 19px; box-shadow: 0 6px 17px rgba(174,112,143,.07);
+}
+.collectible-card.is-locked { background: rgba(250,247,250,.78); border-style: dashed; }
+.collectible-art { display: grid; width: 54px; height: 54px; place-items: center; margin-bottom: 3px; border-radius: 18px; background: #fceaf1; font-size: 1.8rem; }
+.collectible-card.is-locked .collectible-art { background: #f0edf2; filter: grayscale(.7); }
+.collectible-card strong { color: #80566c; font-size: .82rem; line-height: 1.3; }
+.collectible-rarity { color: #b27a96; font-size: .66rem; font-weight: 900; text-transform: uppercase; letter-spacing: .05em; }
+.collectible-card p { margin: 2px 0 0; color: #9b8492; font-size: .7rem; line-height: 1.4; }
+.theme-panel { margin-top: 22px; padding: 17px; background: linear-gradient(135deg,rgba(255,247,251,.95),rgba(255,250,241,.95)); border: 1px solid #efdce6; border-radius: 22px; }
+.theme-panel-heading h3 { margin: 0; color: #80566c; font-size: 1rem; }
+.theme-panel-heading p { margin: 4px 0 13px; color: #9b8492; font-size: .76rem; }
+.theme-options { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 9px; }
+.theme-option { display: grid; justify-items: start; gap: 3px; min-width: 0; padding: 12px; color: #80566c; text-align: left; background: #fff; border: 1px solid #efdce6; border-radius: 15px; cursor: pointer; }
+.theme-option > span { font-size: 1.25rem; }
+.theme-option strong { font-size: .76rem; }
+.theme-option small { color: #a68c9b; font-size: .65rem; }
+.theme-option:disabled { opacity: .62; cursor: not-allowed; background: #f6f3f6; }
+.theme-option.is-selected { border: 2px solid #d58eac; background: #fff0f6; box-shadow: 0 0 0 3px rgba(213,142,172,.12); }
+
+/* Los temas cambian el ambiente general sin alterar la legibilidad. */
+:root[data-advent-theme="winter"] body { background: radial-gradient(circle at 8% 8%,rgba(202,231,249,.7),transparent 36%),linear-gradient(180deg,#f7fcff 0%,#eef7ff 58%,#fffafa 100%); }
+:root[data-advent-theme="starlight"] body { background: radial-gradient(circle at 80% 10%,rgba(211,198,245,.55),transparent 35%),linear-gradient(180deg,#f8f5ff 0%,#f1edff 58%,#fff8fc 100%); }
+:root[data-advent-theme="celebration"] body { background: radial-gradient(circle at 8% 8%,rgba(255,220,181,.65),transparent 35%),linear-gradient(180deg,#fff9ef 0%,#fff0f4 58%,#fffaf2 100%); }
+
+@media (min-width: 520px) { .collectible-gallery { grid-template-columns: repeat(3,minmax(0,1fr)); } }
+@media (min-width: 760px) { .collectibles-section { width: min(calc(100% - 48px),1000px); } .collectible-gallery { grid-template-columns: repeat(5,minmax(0,1fr)); } .theme-options { grid-template-columns: repeat(4,minmax(0,1fr)); } }
+@media (prefers-reduced-motion: reduce) { .collectible-card,.theme-option { transition: none; } }
+
+/* =========================================
+   FASE 5 · SECRETOS Y EVENTOS
+========================================= */
+.events-section { width: min(calc(100% - 32px), 900px); margin: 42px auto; }
+.event-gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 14px; }
+.event-card { display: flex; align-items: flex-start; gap: 13px; min-width: 0; padding: 16px; border: 1px solid #efd9e5; border-radius: 20px; background: linear-gradient(145deg, #fffafd, #fff8f1); box-shadow: 0 7px 20px rgba(174,112,143,.07); }
+.event-card.is-hidden { background: #fbf8fc; border-style: dashed; }
+.event-art { display: grid; flex: 0 0 48px; width: 48px; height: 48px; place-items: center; border-radius: 16px; background: #fce8f1; font-size: 1.55rem; }
+.event-card.is-hidden .event-art { background: #eeeaf2; }
+.event-copy { display: grid; flex: 1; min-width: 0; gap: 5px; }
+.event-copy strong { color: #85566d; font-size: .94rem; }
+.event-copy p { margin: 0; color: #947d8a; font-size: .82rem; line-height: 1.5; }
+.event-copy small { color: #ad91a0; font-size: .72rem; }
+.event-claim { justify-self: start; margin-top: 5px; padding: 8px 12px; border: 0; border-radius: 999px; color: #fff; background: #d98eae; font: inherit; font-size: .78rem; font-weight: 800; cursor: pointer; }
+.event-claim:hover { filter: brightness(.97); transform: translateY(-1px); }
+.event-claimed { margin-top: 5px; color: #6f987a; font-size: .78rem; font-weight: 800; }
+@media (max-width: 480px) { .event-card { padding: 13px; } .event-art { flex-basis: 42px; width: 42px; height: 42px; } }
