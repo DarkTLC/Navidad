@@ -180,6 +180,11 @@
         return clone(state);
     }
 
+    // Consulta puntual sin clonar todo el progreso solo para comprobar un día.
+    function hasOpenedDay(day) {
+        return Number.isInteger(day) && state.openedDays.includes(day);
+    }
+
     function update(mutator, reason = "state-updated") {
         if (typeof mutator !== "function") return false;
 
@@ -227,6 +232,7 @@
     window.AdventState = {
         schemaVersion: SCHEMA_VERSION,
         getState,
+        hasOpenedDay,
         update,
         replace,
         reset
