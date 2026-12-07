@@ -130,3 +130,40 @@ button:disabled { cursor: not-allowed; }
         transition: none !important;
     }
 }
+
+
+/* En móviles evitamos animar cada tarjeta al entrar en pantalla.
+   El contenido permanece visible y el modal conserva su transición funcional. */
+@media (max-width: 650px) {
+    html { scroll-behavior: auto; }
+    .phase6-reveal,
+    .phase6-reveal.is-in-view {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+    .progress-card,
+    .mission-group,
+    .mission-card,
+    .theme-panel,
+    .little-note,
+    .collectible-card,
+    .event-card,
+    .badge-card,
+    .reward-card,
+    .memory-entry,
+    .envelope,
+    button {
+        transition-duration: .12s;
+    }
+    #surprise-modal .letter-card,
+    #surprise-modal.is-visible .letter-card {
+        animation: none !important;
+        transform: none;
+        transition: opacity .16s ease;
+    }
+    .phase6-sparkle-burst,
+    .wonder-click-spark {
+        display: none !important;
+    }
+}
