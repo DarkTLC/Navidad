@@ -1627,3 +1627,26 @@ button:active:not(:disabled) {
         animation-duration: 6s;
     }
 }
+
+
+/* Rendimiento móvil: decoraciones estáticas para evitar repintar capas fijas
+   continuamente mientras se desplaza la página. */
+@media (max-width: 650px) {
+    .ambient-decorations {
+        contain: strict;
+        pointer-events: none;
+    }
+    .snow-layer,
+    .snow-layer-back,
+    .floating-heart,
+    .floating-sparkle,
+    .ambient-lights span {
+        animation: none !important;
+    }
+    .snow-layer-back {
+        filter: none;
+    }
+    .ambient-lights span {
+        box-shadow: 0 0 5px rgba(244, 197, 214, .35);
+    }
+}
