@@ -1633,7 +1633,9 @@ button:active:not(:disabled) {
    continuamente mientras se desplaza la página. */
 @media (max-width: 650px) {
     .ambient-decorations {
-        contain: strict;
+        /* El tamaño ya lo determina inset:0; paint evita propagar repintados
+           sin imponer size containment al fondo fijo. */
+        contain: paint;
         pointer-events: none;
     }
     .snow-layer,
