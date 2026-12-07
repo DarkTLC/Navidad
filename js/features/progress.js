@@ -40,7 +40,7 @@
 
     function markOpened(day) {
         if (!Number.isInteger(day) || day < 1 || day > 25) return false;
-        if (getState().openedDays.includes(day)) return false;
+        if (window.AdventState.hasOpenedDay(day)) return false;
 
         const saved = window.AdventState.update(state => {
             state.openedDays.push(day);
