@@ -172,23 +172,33 @@
     letterTitle.textContent = item.title;
     letterContent.textContent = item.text;
 
+    // Mostrar la carta antes de inicializar el minijuego.
+    // Así, un error aislado del juego no impide abrir el sobre.
+    modal.classList.add("is-visible");
+    modal.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+    modalCloseButton.focus();
+
     if (item.game && item.game !== "none") {
-      // renderMiniGame ya prepara/limpia el contenedor internamente.
-      renderMiniGame(item.game, gameArea, {
-        day: number,
-        onComplete: result => {
-          if (!isPreview && window.AdventProgress) {
-            window.AdventProgress.markGameCompleted(
-              number,
-              result.type,
-              result.stars,
-              result.score
-            );
+      try {
+        renderMiniGame(item.game, gameArea, {
+          day: number,
+          onComplete: result => {
+            if (!isPreview && window.AdventProgress) {
+              window.AdventProgress.markGameCompleted(
+                number,
+                result.type,
+                result.stars,
+                result.score
+              );
+            }
           }
-        }
-      });
+        });
+      } catch (error) {
+        console.error("No se pudo cargar el minijuego:", error);
+        gameArea.replaceChildren();
+      }
     } else {
-      // Evita mostrar el juego del sobre anterior cuando este no tiene minijuego.
       gameArea.replaceChildren();
     }
 
