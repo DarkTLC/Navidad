@@ -395,6 +395,19 @@
     }
   });
 
-  setInterval(renderCalendar, 60000);
+  // El calendario solo cambia al llegar un nuevo día en Lima.
+  // Evita reconstruir los 25 sobres cada minuto sin necesidad.
+  function scheduleCalendarRefresh() {
+    const now = limaDateParts();
+    const nextLimaMidnight = Date.UTC(now.year, now.month - 1, now.day + 1, 5, 0, 0);
+    const delay = Math.max(1000, nextLimaMidnight - Date.now() + 1000);
+
+    window.setTimeout(() => {
+      renderCalendar();
+      scheduleCalendarRefresh();
+    }, delay);
+  }
+
+  scheduleCalendarRefresh();
 
 })();

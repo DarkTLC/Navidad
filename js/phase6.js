@@ -3,28 +3,9 @@
  */
 (() => {
   const reduceMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+  const revealSelector =
+    "main > section, .mission-group, .mission-card, .collectible-card, .event-card, .badge-card, .reward-card, .memory-entry";
 
-  // Revelar secciones y tarjetas al entrar en pantalla.
-  const revealTargets = document.querySelectorAll(
-    "main > section, .mission-group, .mission-card, .collectible-card, .event-card, .badge-card, .reward-card, .memory-entry"
-  );
-
-  if ("IntersectionObserver" in window && !reduceMotion) {
-    const observer = new IntersectionObserver((entries, currentObserver) => {
-      entries.forEach(entry => {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add("is-in-view");
-        currentObserver.unobserve(entry.target);
-      });
-    }, { threshold: 0.08, rootMargin: "0px 0px -35px 0px" });
-
-    revealTargets.forEach(element => {
-      element.classList.add("phase6-reveal");
-      observer.observe(element);
-    });
-  }
-
-  // Aplicar revelado también a elementos que se dibujan dinámicamente.
   const dynamicObserver = !reduceMotion && "IntersectionObserver" in window
     ? new IntersectionObserver((entries, currentObserver) => {
         entries.forEach(entry => {
@@ -32,26 +13,39 @@
           entry.target.classList.add("is-in-view");
           currentObserver.unobserve(entry.target);
         });
-      }, { threshold: 0.08 })
+      }, { threshold: 0.08, rootMargin: "0px 0px -35px 0px" })
     : null;
 
-  const watchDynamicCards = () => {
-    document.querySelectorAll(
-      ".mission-group, .mission-card, .collectible-card, .event-card, .badge-card, .reward-card, .memory-entry"
-    ).forEach(element => {
-      if (element.dataset.phase6Observed) return;
-      element.dataset.phase6Observed = "true";
-      if (dynamicObserver) {
-        element.classList.add("phase6-reveal");
-        dynamicObserver.observe(element);
-      } else {
-        element.classList.add("is-in-view");
-      }
-    });
-  };
+  // Procesa solo elementos nuevos; evita recorrer todas las tarjetas
+  // cada vez que una sección dinámica inserta o actualiza contenido.
+  function prepareRevealElement(element) {
+    if (!(element instanceof Element) || element.dataset.phase6Observed) return;
+    element.dataset.phase6Observed = "true";
 
-  watchDynamicCards();
-  const contentObserver = new MutationObserver(watchDynamicCards);
+    if (dynamicObserver) {
+      element.classList.add("phase6-reveal");
+      dynamicObserver.observe(element);
+    } else {
+      element.classList.add("is-in-view");
+    }
+  }
+
+  function prepareTree(node) {
+    if (!(node instanceof Element)) return;
+    if (node.matches(revealSelector)) prepareRevealElement(node);
+    node.querySelectorAll(revealSelector).forEach(prepareRevealElement);
+  }
+
+  // Una sola búsqueda inicial.
+  document.querySelectorAll(revealSelector).forEach(prepareRevealElement);
+
+  // Las mutaciones se limitan a los nodos recién añadidos.
+  const contentObserver = new MutationObserver(mutations => {
+    mutations.forEach(mutation => {
+      mutation.addedNodes.forEach(prepareTree);
+    });
+  });
+
   ["daily-missions", "special-missions", "secret-missions", "collectible-gallery", "event-gallery", "badge-collection", "surprise-rewards", "memory-album"]
     .map(id => document.getElementById(id))
     .filter(Boolean)
@@ -71,8 +65,7 @@
 
   function createSparkles() {
     const symbols = ["✦", "✧", "♡", "✧", "✦", "·", "✧", "♡"];
-    const count = 8;
-    for (let i = 0; i < count; i += 1) {
+    for (let i = 0; i < symbols.length; i += 1) {
       const sparkle = document.createElement("span");
       sparkle.className = "phase6-sparkle-burst";
       sparkle.setAttribute("aria-hidden", "true");

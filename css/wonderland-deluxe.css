@@ -65,3 +65,14 @@
 
 .deluxe-flurry{position:absolute;inset:0;z-index:6;overflow:hidden;pointer-events:none}.deluxe-flurry i{position:absolute;top:-12px;border-radius:50%;background:#fff;box-shadow:0 0 6px #fff;animation:deluxe-flake linear infinite}@keyframes deluxe-flake{0%{transform:translate3d(0,-12px,0);opacity:0}10%{opacity:.9}100%{transform:translate3d(var(--drift),480px,0);opacity:.08}}
 @media(prefers-reduced-motion:reduce){.deluxe-flurry{display:none!important}}
+
+
+/* Rendimiento móvil: reducir el coste de composición de las auroras.
+   Conserva el efecto visual, pero evita blur intenso y mezcla de capas en pantallas pequeñas. */
+@media (max-width: 650px) {
+    .aurora {
+        filter: blur(12px);
+        mix-blend-mode: normal;
+        opacity: .22;
+    }
+}

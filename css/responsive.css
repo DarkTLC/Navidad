@@ -257,3 +257,19 @@
         transition-duration: 0.01ms !important;
     }
 }
+
+
+/* Renderizado diferido de secciones fuera de pantalla en móviles.
+   El navegador conserva su espacio y las pinta cuando se aproximan al viewport. */
+@media (max-width: 650px) {
+    .adventure-dashboard,
+    .collection-section,
+    .little-note {
+        content-visibility: auto;
+        contain-intrinsic-size: auto 620px;
+    }
+
+    .wonderland {
+        contain: layout paint;
+    }
+}
