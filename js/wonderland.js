@@ -3,8 +3,13 @@
  */
 (() => {
   const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+  const isMobile = window.matchMedia?.('(max-width: 650px)').matches;
   const scene = document.querySelector('.wonderland');
   if (!scene || reduced) return;
+
+  // En móviles las partículas se ocultan por CSS; no crearlas evita trabajo
+  // innecesario cada vez que se abre un sobre o se pulsa un control.
+  if (isMobile) return;
 
   // Un pequeño estallido de brillo en la zona pulsada, sin bloquear el control.
   const symbols = ['✦', '✧', '❀', '♡', '✧', '·'];
