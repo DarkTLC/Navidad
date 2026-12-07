@@ -183,7 +183,14 @@
 @media (max-width: 650px) {
     .alive-character {
         filter: none;
-        animation: alive-idle 5s ease-in-out 1.2s infinite;
+        /* Las reacciones por toque siguen activándose con sus clases !important. */
+        animation: none;
+    }
+
+    .alive-character.mood-night-sleep .character-art,
+    .alive-character.mood-day-explore .character-art,
+    .alive-character.mood-night-lights:after {
+        animation: none !important;
     }
 
     .character-art,
