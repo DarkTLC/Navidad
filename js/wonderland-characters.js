@@ -3,6 +3,19 @@
   'use strict';
   const scene = document.querySelector('.village-scene');
   if (!scene || scene.dataset.charactersReady === 'true') return;
+
+  // Pausa animaciones y rutinas cuando la aldea está lejos del viewport.
+  // Evita trabajo de CPU/GPU mientras la persona lee otras secciones.
+  let sceneInView = true;
+  if ('IntersectionObserver' in window) {
+    sceneInView = false;
+    const sceneVisibilityObserver = new IntersectionObserver(entries => {
+      const entry = entries[0];
+      sceneInView = Boolean(entry && entry.isIntersecting);
+      scene.classList.toggle('is-offscreen', !sceneInView);
+    }, { rootMargin: '120px 0px', threshold: 0 });
+    sceneVisibilityObserver.observe(scene);
+  }
   scene.dataset.charactersReady = 'true';
 
   const characters = [
@@ -154,7 +167,7 @@
 
   function runRoutine(routine) {
     const mascot = scene.querySelector(`[data-character="${routine.id}"]`);
-    if (!mascot || document.hidden || scene.classList.contains('motion-reduced')) return;
+    if (!mascot || document.hidden || !sceneInView || scene.classList.contains('motion-reduced')) return;
     mascot.classList.remove('routine-wave', 'routine-stroll', 'routine-run');
     void mascot.offsetWidth;
     mascot.classList.add(`routine-${routine.action}`);
@@ -211,7 +224,7 @@
   let conversationTimer = null;
   function scheduleConversation() {
     conversationTimer = window.setTimeout(() => {
-      if (!document.hidden && !reducedMotion) {
+      if (!document.hidden && sceneInView && !reducedMotion) {
         const pair = conversations[Math.floor(Math.random() * conversations.length)];
         const first = scene.querySelector(`[data-character="${pair.a}"]`);
         const second = scene.querySelector(`[data-character="${pair.b}"]`);
