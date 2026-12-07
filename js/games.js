@@ -399,12 +399,6 @@ function renderMiniGame(type, container, options = {}) {
             });
         }
         draw();
-                    if (board.every((v, i) => v === solved[i])) finish("¡Rompecabezas completado! ¡Qué bien preciosa! 🎉", 3, 75);
-                });
-                boardEl.appendChild(btn);
-            });
-        }
-        draw();
         return;
     }
 
