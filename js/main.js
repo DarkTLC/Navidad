@@ -156,6 +156,8 @@
   // ABRIR SORPRESAS
   // ======================================
 
+  let gameRenderToken = 0;
+
   function openSurprise(number, isPreview = false) {
     const content = getCalendarContent();
     const item = content[number - 1];
@@ -172,24 +174,31 @@
     letterTitle.textContent = item.title;
     letterContent.textContent = item.text;
 
+    const renderToken = ++gameRenderToken;
+    gameArea.replaceChildren();
+
+    // Primero permite que el navegador pinte la carta; después prepara el minijuego.
+    // El token evita montar un juego antiguo si se abre otro sobre rápidamente.
     if (item.game && item.game !== "none") {
-      // renderMiniGame ya prepara/limpia el contenedor internamente.
-      renderMiniGame(item.game, gameArea, {
-        day: number,
-        onComplete: result => {
-          if (!isPreview && window.AdventProgress) {
-            window.AdventProgress.markGameCompleted(
-              number,
-              result.type,
-              result.stars,
-              result.score
-            );
-          }
-        }
+      window.requestAnimationFrame(() => {
+        window.requestAnimationFrame(() => {
+          if (renderToken !== gameRenderToken || !modal.classList.contains("is-visible")) return;
+
+          renderMiniGame(item.game, gameArea, {
+            day: number,
+            onComplete: result => {
+              if (!isPreview && window.AdventProgress) {
+                window.AdventProgress.markGameCompleted(
+                  number,
+                  result.type,
+                  result.stars,
+                  result.score
+                );
+              }
+            }
+          });
+        });
       });
-    } else {
-      // Evita mostrar el juego del sobre anterior cuando este no tiene minijuego.
-      gameArea.replaceChildren();
     }
 
     // Las vistas previas del editor no alteran los logros ni el álbum.
@@ -224,6 +233,7 @@
   // ======================================
 
   function closeModal() {
+    gameRenderToken++;
     modal.classList.remove("is-visible");
     modal.setAttribute("aria-hidden", "true");
 
