@@ -205,7 +205,7 @@
 
 /* Ahorro de recursos: detener animaciones de la aldea cuando no está visible.
    Al volver a entrar en pantalla, el navegador las reanuda automáticamente. */
-.wonderland.is-offscreen,
-.wonderland.is-offscreen * {
+.village-scene.is-offscreen,
+.village-scene.is-offscreen * {
     animation-play-state: paused !important;
 }
