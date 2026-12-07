@@ -1,0 +1,647 @@
+
+<!doctype html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <meta name="theme-color" content="#fff0f5">
+    <meta name="description" content="Un calendario de adviento romántico e interactivo: 25 días de pequeñas sorpresas.">
+
+    <title>25 días contigo amorr 💗</title>
+
+    <!-- Fuentes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Quicksand:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- Estilos -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/editor.css">
+    <link rel="stylesheet" href="css/features.css">
+    <link rel="stylesheet" href="css/phase6.css">
+    <link rel="stylesheet" href="css/wonderland.css">
+    <link rel="stylesheet" href="css/wonderland-deluxe.css">
+    <link rel="stylesheet" href="css/wonderland-alive.css">
+</head>
+
+<body>
+
+    <!-- DECORACIONES AMBIENTALES -->
+    <div class="ambient-decorations" aria-hidden="true">
+
+        <!-- Nieve -->
+        <div class="snow-layer"></div>
+        <div class="snow-layer snow-layer-back"></div>
+
+        <!-- Corazones flotantes -->
+        <span class="floating-heart">♡</span>
+        <span class="floating-heart">♥</span>
+        <span class="floating-heart">♡</span>
+        <span class="floating-heart">♥</span>
+
+        <!-- Destellos -->
+        <span class="floating-sparkle">✦</span>
+        <span class="floating-sparkle">✧</span>
+
+        <!-- Luces navideñas -->
+        <div class="ambient-lights">
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+
+    </div>
+
+    <!-- CABECERA -->
+    <header class="topbar">
+
+        <a class="brand" href="#" aria-label="Inicio">
+            <span class="brand-mark art-sticker" data-art="heart" aria-hidden="true"></span><span>25 días contigo mi amorcito</span>
+        </a>
+
+        <button
+            id="music-toggle"
+            class="music-button"
+            type="button"
+            aria-pressed="false"
+        >
+            <span id="music-icon" aria-hidden="true">♫</span>
+            <span id="music-label">Activar música</span>
+        </button>
+
+    </header>
+
+    <main>
+
+        <!-- PRESENTACIÓN -->
+        <section class="hero">
+
+            <div class="hero-sticker art-sticker" data-art="bow" aria-hidden="true"></div>
+
+            <p class="eyebrow">
+                UNA PEQUEÑA SORPRESA CADA DÍA JEJE
+            </p>
+
+            <h1>
+                Un diciembre<br>
+                <span>lleno de amor</span>
+            </h1>
+
+            <p class="hero-copy">
+                Ve abriendo cada sobre a su debido tiempo. ♡<br>
+                Hay 25 pequeños momentos esperándote.
+            </p>
+
+            <!-- CONTADOR -->
+            <div class="countdown-card">
+
+                <span class="countdown-icon art-sticker" data-art="letter" aria-hidden="true"></span>
+
+                <div>
+                    <strong id="today-label">
+                        Preparando una sorpresa :D…
+                    </strong>
+
+                    <small id="progress-label">
+                        El calendario comienza el 7 de diciembre
+                    </small>
+                </div>
+
+            </div>
+
+            <a class="scroll-cue" href="#calendar">
+                Descubrir el calendario <span>↓</span>
+            </a>
+
+        </section>
+
+        <!-- ALDEA NAVIDEÑA ILUSTRADA · RENOVACIÓN VISUAL -->
+        <section class="wonderland" aria-label="Aldea navideña de Advent Love">
+            <div class="wonderland-sky" aria-hidden="true">
+                <span class="wonder-star star-one">✦</span><span class="wonder-star star-two">✧</span>
+                <span class="wonder-star star-three">✦</span><span class="wonder-moon"></span>
+                <span class="wonder-cloud cloud-one"></span><span class="wonder-cloud cloud-two"></span>
+            </div>
+            <div class="wonderland-title">
+                <span class="wonderland-kicker">BIENVENIDA A</span>
+                <h2>Christmas <em>Wonderland</em></h2>
+                <p>Un rinconcito mágico hecho de nieve, luces y sorpresas.</p>
+            </div>
+            <div class="village-scene">
+                <div class="village-hill hill-back"></div><div class="village-hill hill-front"></div>
+                <div class="village-tree tree-left"><i></i><b></b><span></span></div>
+                <div class="village-house house-left"><i class="roof"></i><i class="chimney"></i><i class="window w1"></i><i class="window w2"></i><i class="door"></i><i class="garland"></i></div>
+                <div class="village-house house-center"><i class="roof"></i><i class="chimney"></i><i class="window w1"></i><i class="window w2"></i><i class="door"></i><i class="garland"></i></div>
+                <div class="village-house house-right"><i class="roof"></i><i class="chimney"></i><i class="window w1"></i><i class="window w2"></i><i class="door"></i><i class="garland"></i></div>
+                <div class="village-tree tree-right"><i></i><b></b><span></span></div>
+                <div class="village-lamp"><i></i></div>
+                <div class="village-bear"><span class="bear-ear left"></span><span class="bear-ear right"></span><span class="bear-face">•ᴥ•</span><span class="bear-scarf"></span></div>
+                <span class="village-snow snow-a"></span><span class="village-snow snow-b"></span><span class="village-snow snow-c"></span><div class="village-snowman"><i></i><b></b><span></span></div><div class="village-gift gift-left"></div><div class="village-gift gift-right"></div><div class="smoke-puffs"><i></i><i></i><i></i></div>
+            </div>
+            <div class="wonderland-caption"><span>✧</span> cada lucecita guarda una historia <span>✧</span></div>
+        </section>
+
+        <!-- CALENDARIO -->
+        <section id="calendar" class="calendar-section">
+
+            <div class="section-heading">
+
+                <p class="eyebrow">
+                    TU CALENDARIO ESPECIAL
+                </p>
+
+                <h2>
+                    Abre un sobre <span>por día</span>
+                </h2>
+
+                <p>
+                    Los sobres futuros esperan pacientemente su momento. ✨
+                </p>
+
+            </div>
+
+            <div
+                id="calendar-grid"
+                class="calendar-grid"
+                aria-label="Calendario de adviento de 25 días"
+            ></div>
+
+            <p class="calendar-note">
+                <span>♡</span>
+                Puedes volver a abrir cualquier sorpresa de un día que ya haya llegado.
+            </p>
+
+        </section>
+
+
+        <!-- PANEL DE AVENTURAS -->
+        <section class="adventure-dashboard" aria-labelledby="adventure-heading">
+            <div class="section-heading">
+                <p class="eyebrow">TU PEQUEÑA AVENTURA</p>
+                <h2 id="adventure-heading">Nuestro progreso <span>juntos</span></h2>
+                <p>Cada sobre abierto y cada juego completado suma un recuerdo.</p>
+            </div>
+
+            <div class="progress-card">
+                <div class="progress-card-heading">
+                    <strong>Progreso del calendario</strong>
+                    <span id="adventure-progress-label">0 de 25 sobres</span>
+                </div>
+                <div class="progress-track"><span id="adventure-progress-bar"></span></div>
+                <div class="progress-stats">
+                    <div><strong id="opened-count">0</strong><span>Sobres abiertos</span></div>
+                    <div><strong id="games-count">0</strong><span>Juegos completados</span></div>
+                    <div><strong id="stars-count">0</strong><span>Estrellas</span></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- MISIONES Y DESAFÍOS -->
+        <section class="collection-section missions-section" aria-labelledby="missions-heading">
+            <div class="section-heading">
+                <p class="eyebrow">NUEVOS RETOS POR DESCUBRIR</p>
+                <h2 id="missions-heading">Misiones y <span>desafíos</span></h2>
+                <p>Completa pequeñas aventuras para conseguir recompensas especiales.</p>
+            </div>
+            <div class="mission-summary" aria-live="polite">
+                <span class="mission-summary-icon art-sticker" data-art="compass" aria-hidden="true"></span>
+                <div class="mission-summary-copy">
+                    <strong id="mission-progress-label">0 misiones completadas</strong>
+                    <span id="mission-progress-hint">Tu próxima aventura te está esperando.</span>
+                </div>
+                <span class="mission-summary-count" id="mission-progress-count">0/0</span>
+            </div>
+            <div class="mission-groups">
+                <section class="mission-group" aria-labelledby="daily-missions-heading">
+                    <div class="mission-group-heading"><h3 id="daily-missions-heading"><span class="heading-art" data-art="sun" aria-hidden="true"></span>Misión del día</h3><span>Un pequeño paso</span></div>
+                    <div id="daily-missions" class="mission-list"></div>
+                </section>
+                <section class="mission-group" aria-labelledby="special-missions-heading">
+                    <div class="mission-group-heading"><h3 id="special-missions-heading"><span class="heading-art" data-art="star" aria-hidden="true"></span>Desafíos especiales</h3><span>Metas de aventura</span></div>
+                    <div id="special-missions" class="mission-list"></div>
+                </section>
+                <section class="mission-group" aria-labelledby="secret-missions-heading">
+                    <div class="mission-group-heading"><h3 id="secret-missions-heading"><span class="heading-art" data-art="crystal" aria-hidden="true"></span>Misiones secretas</h3><span>Shhh... hay misterios</span></div>
+                    <div id="secret-missions" class="mission-list"></div>
+                </section>
+            </div>
+        </section>
+
+        <!-- COLECCIONABLES Y PERSONALIZACIÓN · FASE 4 -->
+        <section class="collection-section collectibles-section" aria-labelledby="collectibles-heading">
+            <div class="section-heading">
+                <p class="eyebrow">OBJETOS QUE CUENTAN HISTORIAS</p>
+                <h2 id="collectibles-heading">Mi pequeña <span>colección</span></h2>
+                <p>Descubre objetos especiales mientras avanzas por la aventura.</p>
+                <p id="collectible-count" class="collectible-count">0 de 10 objetos</p>
+            </div>
+            <div id="collectible-gallery" class="collectible-gallery" aria-live="polite"></div>
+            <div class="theme-panel">
+                <div class="theme-panel-heading">
+                    <h3><span class="heading-art" data-art="flower" aria-hidden="true"></span>Personaliza tu calendario</h3>
+                    <p>Desbloquea estilos y elige el ambiente que más te guste.</p>
+                </div>
+                <div id="theme-options" class="theme-options"></div>
+            </div>
+        </section>
+
+        <!-- EVENTOS Y SECRETOS ESPECIALES · FASE 5 -->
+        <section class="collection-section events-section" aria-labelledby="events-heading">
+            <div class="section-heading">
+                <p class="eyebrow">PEQUEÑOS MISTERIOS DEL CALENDARIO</p>
+                <h2 id="events-heading">Secretos y <span>momentos mágicos</span></h2>
+                <p>Algunas sorpresas aparecen cuando menos lo esperas. ¡Sigue explorando!</p>
+                <p id="event-count" class="collectible-count">0 descubrimientos</p>
+            </div>
+            <div id="event-gallery" class="event-gallery" aria-live="polite"></div>
+        </section>
+
+        <!-- COLECCIÓN DE INSIGNIAS -->
+        <section class="collection-section" aria-labelledby="badges-heading">
+            <div class="section-heading">
+                <p class="eyebrow">PEQUEÑOS LOGROS</p>
+                <h2 id="badges-heading">Colección de <span>insignias</span></h2>
+                <p id="badge-count">0 insignias desbloqueadas</p>
+            </div>
+            <div id="badge-collection" class="badge-collection"></div>
+        </section>
+
+        <!-- REGALOS SORPRESA -->
+        <section class="collection-section" aria-labelledby="rewards-heading">
+            <div class="section-heading">
+                <p class="eyebrow">HAY MÁS SORPRESAS</p>
+                <h2 id="rewards-heading">Regalos <span>especiales</span></h2>
+                <p>Completa pequeñas metas para descubrir regalos escondidos.</p>
+            </div>
+            <div id="surprise-rewards" class="surprise-rewards"></div>
+        </section>
+
+        <!-- ÁLBUM DE RECUERDOS -->
+        <section class="collection-section" aria-labelledby="album-heading">
+            <div class="section-heading">
+                <p class="eyebrow">NUESTROS MOMENTOS</p>
+                <h2 id="album-heading">Álbum de <span>recuerdos</span></h2>
+                <p>Las cartas que ya abriste se guardan aquí para volver a leerlas.</p>
+            </div>
+            <div id="memory-album" class="memory-album"></div>
+        </section>
+
+        <!-- NOTA FINAL -->
+        <section class="little-note">
+
+            <div class="note-illustration art-sticker" data-art="bear" aria-hidden="true"></div>
+
+            <div>
+
+                <p class="eyebrow">
+                    UN RECORDATORIO BONITO
+                </p>
+
+                <h2>
+                    Lo especial está<br>
+                    en los pequeños detalles.
+                </h2>
+
+                <p>
+                    Cada dia hay un nuevo mensajito con cariño para ti hasta el último dia de este año.
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- PIE DE PÁGINA -->
+    <footer>
+        Hecho con mucho cariño para ti amorcito, un sobre a la vez
+        <span>♡</span>
+    </footer>
+
+    <!-- MODAL DE SORPRESAS -->
+    <div
+        id="surprise-modal"
+        class="modal"
+        aria-hidden="true"
+    >
+
+        <!-- Fondo del modal -->
+        <div
+            class="modal-backdrop"
+            data-close="true"
+        ></div>
+
+        <!-- Carta -->
+        <article
+            class="letter-card"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="letter-title"
+        >
+
+            <button
+                class="modal-close"
+                id="modal-close"
+                type="button"
+                aria-label="Cerrar"
+            >
+                ×
+            </button>
+
+            <div
+                id="letter-decoration"
+                class="letter-decoration"
+                aria-hidden="true"
+            >
+                💌
+            </div>
+
+            <p id="letter-date" class="eyebrow"></p>
+
+            <h2 id="letter-title">
+                Una sorpresa para ti
+            </h2>
+
+            <div
+                id="letter-content"
+                class="letter-content"
+            ></div>
+
+            <!-- Minijuegos -->
+            <div
+                id="game-area"
+                class="game-area"
+            ></div>
+
+            <button
+                id="letter-done"
+                class="primary-button"
+                type="button"
+            >
+                Guardar este momento 💗
+            </button>
+
+        </article>
+
+    </div>
+
+
+    <!-- MODAL DE REGALO -->
+    <div id="gift-modal" class="gift-modal" aria-hidden="true">
+        <div class="gift-backdrop" data-gift-close="true"></div>
+        <article class="gift-card" role="dialog" aria-modal="true" aria-labelledby="gift-title">
+            <button id="gift-close" class="gift-close" type="button" aria-label="Cerrar regalo">×</button>
+            <div id="gift-icon" class="gift-icon">🎁</div>
+            <h2 id="gift-title">Una sorpresa para ti</h2>
+            <p id="gift-message"></p>
+            <button id="gift-done" class="primary-button" type="button">¡Qué bonito! 💗</button>
+        </article>
+    </div>
+
+    <!-- ACCESO DISCRETO AL EDITOR -->
+    <button
+        id="editorAccess"
+        class="editor-access"
+        type="button"
+        title="Abrir editor"
+        aria-label="Abrir editor"
+    >
+        ⚙
+    </button>
+
+    <!-- EDITOR -->
+    <div
+        id="editorOverlay"
+        class="editor-overlay hidden"
+        aria-hidden="true"
+    >
+
+        <section
+            class="editor-panel"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="editor-heading"
+        >
+
+            <!-- CABECERA DEL EDITOR -->
+            <header class="editor-header">
+
+                <div>
+                    <span class="editor-subtitle">
+                        PERSONALIZACIÓN
+                    </span>
+
+                    <h2 id="editor-heading">
+                        Mi pequeño editor ♡
+                    </h2>
+                </div>
+
+                <button
+                    id="closeEditor"
+                    type="button"
+                    aria-label="Cerrar editor"
+                >
+                    ✕
+                </button>
+
+            </header>
+
+            <!-- ACCESO -->
+            <div id="editorLogin">
+
+                <h3>Acceso privado</h3>
+
+                <p>
+                    Introduce tu contraseña para personalizar el calendario.
+                </p>
+
+                <input
+                    type="password"
+                    id="editorPassword"
+                    placeholder="Contraseña"
+                    autocomplete="current-password"
+                >
+
+                <button
+                    id="loginEditor"
+                    type="button"
+                >
+                    Entrar al editor 💗
+                </button>
+
+                <p
+                    id="loginError"
+                    role="alert"
+                ></p>
+
+            </div>
+
+            <!-- ESPACIO DE EDICIÓN -->
+            <div
+                id="editorWorkspace"
+                class="hidden"
+            >
+
+                <div class="editor-section-title">
+                    <h3>Contenido de los días</h3>
+                    <p>Personaliza cada pequeña sorpresa.</p>
+                </div>
+
+                <!-- Selección del día -->
+                <label for="daySelector">
+                    Seleccionar día
+                </label>
+
+                <select id="daySelector"></select>
+
+                <!-- Título -->
+                <label for="dayTitle">
+                    Título de la sorpresa
+                </label>
+
+                <input
+                    id="dayTitle"
+                    type="text"
+                    placeholder="Ej. Una cartita para ti"
+                >
+
+                <!-- Mensaje -->
+                <label for="dayMessage">
+                    Mensaje de la carta
+                </label>
+
+                <textarea
+                    id="dayMessage"
+                    rows="7"
+                    placeholder="Escribe aquí tu mensaje..."
+                ></textarea>
+
+                <!-- Emoji -->
+                <label for="dayEmoji">
+                    Decoración / Emoji
+                </label>
+
+                <input
+                    id="dayEmoji"
+                    type="text"
+                    placeholder="💌"
+                >
+
+                <!-- Minijuego -->
+                <label for="dayGame">
+                    Minijuego del día
+                </label>
+
+                <select id="dayGame">
+                    <option value="quiz">Quiz de preguntas</option>
+                    <option value="heart">Recolector de corazones</option>
+                    <option value="memory">Parejas kawaii</option>
+                    <option value="word">Palabras desordenadas</option>
+                    <option value="emoji">Adivina el emoji</option>
+                    <option value="sequence">Memoria de colores</option>
+                    <option value="stars">Encuentra las estrellas</option>
+                    <option value="puzzle">Rompecabezas kawaii</option>
+                    <option value="none">Sin minijuego</option>
+                </select>
+
+                <!-- ACCIONES -->
+                <div class="editor-actions">
+
+                    <button
+                        id="saveDay"
+                        type="button"
+                    >
+                        Guardar cambios
+                    </button>
+
+                    <button
+                        id="previewDay"
+                        type="button"
+                    >
+                        Vista previa
+                    </button>
+
+                </div>
+
+                <hr>
+
+                <!-- COPIAS DE SEGURIDAD -->
+                <div class="editor-section-title">
+                    <h3>Copias de seguridad</h3>
+                    <p>Conserva tus modificaciones.</p>
+                </div>
+
+                <button
+                    id="exportContent"
+                    type="button"
+                >
+                    Exportar calendario JSON
+                </button>
+
+                <label
+                    class="import-label"
+                    for="importContent"
+                >
+                    Importar calendario JSON
+                </label>
+
+                <input
+                    id="importContent"
+                    type="file"
+                    accept=".json,application/json"
+                >
+
+                <button
+                    id="resetContent"
+                    type="button"
+                >
+                    Restaurar contenido original
+                </button>
+
+            </div>
+
+        </section>
+
+    </div>
+
+    <!-- SCRIPTS: MANTENER ESTE ORDEN -->
+    <script src="js/surprises.js"></script>
+    <script src="js/games.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/core/event-bus.js"></script>
+    <script src="js/core/state-manager.js"></script>
+    <script src="js/features/progress.js"></script>
+    <script src="js/features/challenges.js"></script>
+    <script src="js/features/achievements.js"></script>
+    <script src="js/features/rewards.js"></script>
+    <script src="js/features/memories.js"></script>
+    <script src="js/features/collectibles.js"></script>
+    <script src="js/features/events.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/editor.js"></script>
+    <script src="js/phase6.js"></script>
+    <script src="js/wonderland.js"></script>
+    <script src="js/wonderland-deluxe.js"></script>
+    <script src="js/wonderland-characters.js"></script>
+    <script src="js/wonderland-daynight.js"></script>
+    <script src="js/wonderland-pet-room.js"></script>
+
+</body>
+</html>
